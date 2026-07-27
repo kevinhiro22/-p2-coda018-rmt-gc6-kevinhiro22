@@ -1,39 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FvtTm0HC)
-# Graded Challenge 6
-
-_Graded Challenge ini dibuat guna mengevaluasi pembelajaran pada Hacktiv8 Comprehensive Data Analytics Program khususnya pada konsep ETL dan Data Warehouse._
-
----
-
-## Assignment Instructions
-
-*Graded Challenge 6* dikerjakan dalam format **Notebook (.py)**, **SQL File (.sql)**, dan **Google Slide**  di bawah ini:
-
-1. *Project* dinyatakan selesai dan diterima untuk dinilai jika notebook dapat dirun seluruhnya tanpa ada error.
-
-2. Pada tugas Graded Challenge 6, akan diminta untuk membuat:
-   -  **Notebook (.ipynb)** yang berisikan pengambilan, pengolahan, dan analisis data. Kerjakan dengan Visual Studio Code!
-   -  **SQL Query (.sql)** (2 file) yang berisikan 
-   -  **Google Slide**
-
-3. Notebook **wajib** diberikan keterangan atau pengenalan dengan menggunakan `markdown` yang berisikan Judul tugas, Nama, Batch, dan penjelasan singkat tentang program yang dibuat, fitur-fitur. Contoh:
-    ```py
-    '''
-    Graded Challenge 6
-
-    Nama  : Fahmi Iman Alfarizki
-    Batch : CODA-RMT-001
-
-    Program ini dibuat untuk melakukan automatisasi pengolahan (cleaning) data text yang berguna untuk pemodelan model analisa sentimen.
-
-    '''
-    ```
-5. Tiap cell diberikan penjelasan mengenai apa yang dilakukan/dijalankan dengan markdown.
-
-6. **WARNING**: Plagiarisme sekecil apapun dapat terdeteksi. Tugas ini akan diuji tingkat plagiarismenya dengan software khusus.
-
----
-
 ## Assignment Submission
 
 - Simpan assignment pada Graded Challenge 6 ini dengan nama `P2G6_<nama-student>.ipynb` (notebook). Misal `P2G6_fahmi-iman.ipynb`(**Maksimal nama dua suku kata**).
@@ -43,7 +7,7 @@ _Graded Challenge ini dibuat guna mengevaluasi pembelajaran pada Hacktiv8 Compre
 
 ## Assignment Objectives
 
-*Graded Challenge 6* ini dibuat guna mengevaluasi konsep ETL dan Data Modeling sebagai berikut:
+Tugas ini dibuat guna mengevaluasi konsep ETL dan Data Modeling sebagai berikut:
 
   - Mampu melakukan proses Extract data
   - Mampu melakukan proses transformasi data dengan PySpark
@@ -99,26 +63,4 @@ Dataset yang digunakan berasal dari Google BigQuery database "thelook_ecommerce"
    - ETL Process\
      Jelaskan proses Extract, Transform, dan Load nya
 2. Masukan link Google Slide ke dalam file notebook .ipynb nya di cell terakhir. Pastikan bahwa file bisa dilihat oleh semua user.
-3. Slide akan dipresentasikan di sesi presentasi Graded Challenge 6.
 
-## Assignment Rubrics
-
-|**Key Component**|**Description**|**Points**|
-|---|---|---|
-|Business Knowledge|Siswa mampu membuat proses bisnis untuk dijadikan acuan melakukan data modeling |6 pts|
-|Data Modeling|Siswa mampu mendesain data warehouse beserta fact table dan dimension table nya |8 pts|
-|SQL DDL|Siswa dapat membuat data warehouse dengan query di PostgreSQL |6 pts|
-|PySpark|Siswa mampu mencoba melakukan data cleaning dan transformation dengan PySPark |4 pts|
-|Load|Siswa mampu menghubungkan PySpark dengan database PostgreSQL secara lokal |3 pts|
-|SQL DML|Siswa dapat mengisi data ke data warehouse |4 pts|
-|Readability|Semua cell di notebook dan sql terdokumentasikan dengan baik |4 pts|
-|Presentation|Siswa membuat slide sesuai dengan instruksi |2 pts|
-
-**Total: 37 pts**
-
----
-## Score Reduction
-
-Jika Student terlambat mengumpulkan dengan waktu yang ditentukan, maka Graded Challenge akan diberi poin nol.
-
---- 
