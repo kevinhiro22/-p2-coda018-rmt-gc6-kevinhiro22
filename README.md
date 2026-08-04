@@ -1,66 +1,119 @@
-## Assignment Submission
+# 🛍️ TheLook E-commerce ETL Pipeline & Data Warehouse
 
-- Simpan assignment pada Graded Challenge 6 ini dengan nama `P2G6_<nama-student>.ipynb` (notebook). Misal `P2G6_fahmi-iman.ipynb`(**Maksimal nama dua suku kata**).
-- Push file Assigment yang telah dibuat ke repository Github Classroom masing-masing student.
-
----
-
-## Assignment Objectives
-
-Tugas ini dibuat guna mengevaluasi konsep ETL dan Data Modeling sebagai berikut:
-
-  - Mampu melakukan proses Extract data
-  - Mampu melakukan proses transformasi data dengan PySpark
-  - Mampu mendesain data warehouse berikut dengan Fact dan Dimension table nya
-  - Mampu membuat data warehouse pada PostgreSQL
-  - Mampu menyimpan data ke dalam data warehouse yang sudah dibuat
+An end-to-end ETL project that extracts transactional data from **Google BigQuery**, transforms it into a dimensional model, and loads it into **PostgreSQL** using a **Star Schema** design for efficient business analytics and reporting.
 
 ---
 
-## Assignment Instructions and Cases
+## 📖 Project Overview
 
-#### Case
-Kamu bekerja di perusahaam ecommerce yang bernama 'The Look'. Kamu diminta membuat Data Warehouse untuk kebutuhan analisis perusahaan terkait dengan penjualan.
+E-commerce businesses generate large volumes of transactional data from customers, products, orders, and inventory. To support business intelligence and analytical reporting, this data needs to be transformed into a structured data warehouse that enables fast and reliable querying.
 
-#### A. Dataset
-Dataset yang digunakan berasal dari Google BigQuery database "thelook_ecommerce" yang dapat diakses [disini](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=thelook_ecommerce).
+This project builds an automated ETL workflow that extracts sales data from **Google BigQuery**, transforms it into dimension and fact tables, and loads the processed data into **PostgreSQL** using a **Star Schema** architecture.
 
-#### B. Data Modeling
-1. Buat desain data warehouse beserta rincian fact table dan dimension table nya.
-2. Untuk membuat desain data warehouse, ikuti langkah-langkah berikut:
-   - Fokus utama data warehouse ini adalah menyimpan data terkait dengan data penjualan, sehingga proses bisnis hanya berkutat pada penjualan di platform e-commerce
-   - Buatkan rincian proses bisnis terkait dengan penjualan untuk dapat mengetahui kebutuhan datanya
-   - Tentukan Fact Table (boleh lebih dari satu apabila diperlukan)
-   - Buat Dimension Table berdasarkan Fact Table nya
-   - Tentukan juga jenis skemanya (Star/Snowflake/Galaxy)
-3. Jelaskan desain Data Modeling dari permasalahan bisnisnya (tidak perlu dengan metode SMART, boleh dibuat cerita sendiri), proses bisnis yang sudah diuraikan, dan diagram skema data modelingnya
-4. Buat penjelasan poin 3 di dalam Google Slide dan masukan link Google Slidenya di file .ipynb
+---
 
-#### C. Extract
-1. Ambil data yang diperlukan dari database BigQuery berdasarkan Fact Table dan Dimension Table dan simpan ke .csv masing-masing output querynya
-2. Beri nama file .csv dengan nama bebas
-3. Tuliskan sql querynya di file .sql khusus dan beri keterangan per masing-masing group query sql nya untuk menjelaskan query mana untuk data yang mana.
-4. Load file-file csv tersebut ke **PySpark dataframe**.
+## 📊 Data Source
 
-#### D. Transform
-1. Lakukan data cleaning dan transformation sesuai dengan Fact Table dan Dimension Table menggunakan PySpark.
-2. Proses cleaning dan transform dapat menerapkan merubahan nama kolom, perubahan format data, cek dan hapus missing values, menambah atau menghapus kolom, dll.
-3. Proses transform ini dilakukan di dalam file notebook .ipynb. Sangat tidak disarankan dijalankan di Google Colab karena nantinya akan dihubungkan ke database PostgreSQL.
+* **Dataset:** TheLook E-commerce Dataset
+* **Source:** Google BigQuery
+* **Domain:** Fashion E-commerce
 
-#### E. Load
-1. Buat data warehouse yang sudah kamu desain sebelumnya ke database PostgreSQL. Buat Database dan table baru berdasarkan desain skema yang sudah kamu buat.
-2. Simpan rangkaian proses DDL nya pada satu file .sql dengan nama file `<datawarehouse_ddl_<nama>.sql`.
-3. Load data PySpark yang sudah ditransform ke dalam masing-masing table (Fact dan Dimension) yang sudah dibuat.
+### Data Extracted
 
-#### F. Presentasi
-1. Buat slide presentasi dengan Google Slide yang memuat konten:
-   - Judul
-   - Business Problem
-   - Business Process\
-     Memuat proses bisnis yang didesain pada bagian B.
-   - Data Modeling\
-     Menjelaskan skema desain data warehouse berdasarkan ketentuan bagian B.
-   - ETL Process\
-     Jelaskan proses Extract, Transform, dan Load nya
-2. Masukan link Google Slide ke dalam file notebook .ipynb nya di cell terakhir. Pastikan bahwa file bisa dilihat oleh semua user.
+The ETL process extracts data from multiple entities, including:
+
+* 👤 Users
+* 📦 Products
+* 🛒 Orders
+* 📋 Order Items
+* 📦 Inventory Items
+* 📍 Distribution Centers
+
+---
+
+## 🎯 Project Objectives
+
+This project aims to:
+
+* Extract transactional data from Google BigQuery.
+* Transform raw data into a dimensional data warehouse model.
+* Design and implement a **Star Schema**.
+* Load transformed data into PostgreSQL.
+* Prepare a scalable database for business intelligence and reporting.
+
+---
+
+## ⚙️ ETL Workflow
+
+### 1️⃣ Extract
+
+* Retrieve e-commerce data from Google BigQuery.
+* Select relevant tables required for business analysis.
+* Export transactional and master data.
+
+### 2️⃣ Transform
+
+* Clean and preprocess the extracted data.
+* Build **dimension tables** (Users, Products, Distribution Centers).
+* Build **fact tables** containing transactional sales data.
+* Apply the **Star Schema** model for optimized analytical queries.
+
+### 3️⃣ Load
+
+* Create tables in PostgreSQL.
+* Load transformed dimension and fact tables into PostgreSQL.
+* Validate the loaded data for consistency and completeness.
+
+---
+
+## 🏗️ Data Warehouse Design
+
+This project implements a **Star Schema**, consisting of:
+
+### Dimension Tables
+
+* 👤 Dim Users
+* 📦 Dim Products
+* 📍 Dim Distribution Centers
+
+### Fact Table
+
+* 🛒 Fact Orders / Sales Transactions
+
+The Star Schema simplifies analytical queries while improving reporting performance.
+
+---
+
+## 📈 Project Outcome
+
+The project successfully developed an ETL pipeline that extracts e-commerce transactional data from Google BigQuery, transforms it into a structured dimensional model, and loads it into PostgreSQL. By implementing a Star Schema, the resulting data warehouse provides an efficient foundation for business intelligence, sales analysis, customer analytics, and future dashboard development.
+
+---
+
+## 🚀 Key Skills Demonstrated
+
+* ETL Development
+* Data Warehousing
+* Star Schema Modeling
+* SQL
+* PostgreSQL
+* Google BigQuery
+* Data Transformation
+* Database Design
+* Data Engineering
+
+---
+
+## 📚 Libraries & Tools
+
+```text
+• Pandas
+• SQLAlchemy
+• Psycopg2
+• PostgreSQL
+• Google BigQuery
+• SQL
+• Jupyter Notebook
+```
+
 
